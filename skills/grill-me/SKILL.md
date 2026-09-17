@@ -33,6 +33,18 @@ The skill has four phases. **Do not skip ahead.**
 
 When the user's answer opens new sub-branches, descend into them before moving sideways.
 
+### Deriving invariants (design / implementation tasks)
+
+For tasks that will become code, the grill's core product is the **invariant list**, and the order of derivation matters:
+
+1. **Concretize requirements** first (scope, assumptions, constraints as above).
+2. **Attack with concrete failure scenarios** — invariants don't surface when asked for directly ("what must always hold?"); people think in happy paths. Throw specific breakage at the design: "what if the token expires mid-job?", "what if two schedulers hit the same user concurrently?", "what if sync was down for 30 days and comes back?". Each scenario the user cares about yields an invariant.
+3. **Collect invariants** — short, testable statements of what must never break.
+4. **Derive components from invariants** — ask "who guarantees this one?"; the answers become the component boundaries. Do NOT fix component boundaries before the invariants exist: nouns are discovered from guarantee-responsibilities, not invented up front.
+5. **Confirm procedures** — per component, the steps as sentences.
+
+Role split: invariants are domain knowledge — they must come from the user. Component boundaries are design — propose a draft and let the user beat on it.
+
 ### Do NOT ask what you can check
 
 - File / function / type existence and shapes → read the codebase.
@@ -76,6 +88,7 @@ Wait for the user's choice. If the user names a custom output, accept it.
 Before producing, write a precise plan for the chosen artifact:
 
 - **Code:** file-by-file change list in execution order, one line per change, with the verification step for each.
+- **Any design/implementation artifact:** include the invariant list verbatim — test names should later derive directly from it (`test_<invariant_violated>_<expected>`).
 - **Doc / ADR / PRD:** outline of sections + the key claim or decision in each.
 - **Issue(s):** title and 3–5 line body for each issue.
 - **Other:** the structure and key contents.
