@@ -29,7 +29,7 @@ agent-dotfiles/
 ├── docs/
 │   ├── integrated/        # Source of AGENTS.md. ./build.sh concats in name order.
 │   │   └── 0-*.md         # Use numeric prefixes to control order.
-│   ├── standards/         # Coding/testing standards (injected, not in base prompt).
+│   ├── standards/         # Coding/testing standards (personal reference; not injected).
 │   └── experimental/      # Live-tested rules before promotion.
 ├── extensions/            # pi extensions (pi only; linked as-is).
 │   ├── footer-status/     #   pi TUI footer — pi-specific, not ported
@@ -38,8 +38,7 @@ agent-dotfiles/
 │   ├── standards-verifier/     # write-time + review-time standards net
 │   └── guardrails.json    #   git permission gate
 ├── hooks/                 # Claude Code hooks (port of the pi extensions above)
-│   ├── inject-experimental.sh  # SessionStart: docs/experimental → context
-│   └── inject-standards.sh     # SessionStart: write-time coding standards
+│   └── inject-experimental.sh  # SessionStart: docs/experimental → context
 ├── skills/                # Shared skills, symlinked per-tool
 ├── statusline/            # Claude Code status line (cwd, model, ctx%, 5h/7d, PR+CI)
 │   └── statusline.sh
@@ -97,7 +96,7 @@ edits the same files.
 |---|---|---|---|
 | `docs/integrated/*` → `AGENTS.md` | symlink | `CLAUDE.md` symlink | `AGENTS.md` symlink |
 | `docs/experimental/*` | `experimental-injector` ext | `inject-experimental.sh` (SessionStart) | — (not auto-injected) |
-| `docs/standards/*coding*` (write-time) | `standards-verifier` ext | `inject-standards.sh` (SessionStart) | — |
+| `docs/standards/*coding*` (write-time) | `standards-verifier` ext | — (repo `.claude/rules/` owns coding rules) | — |
 | `skills/*` | `~/.pi/agent/skills` (dir link) | per-skill links | per-skill links |
 
 Hooks are **Claude Code only** — Codex CLI has no equivalent hook system, so on
@@ -108,9 +107,9 @@ Codex the standards/experimental rules are covered by `AGENTS.md` content only.
 The pi extension that does real work (`experimental-injector`) is reimplemented
 as Claude Code hooks in `hooks/`:
 
-- **`inject-experimental.sh`** / **`inject-standards.sh`** — SessionStart hooks
-  that emit `additionalContext`. Injected once per session (vs pi's per-turn) to
-  stay lean against Claude's accumulating transcript.
+- **`inject-experimental.sh`** — SessionStart hook that emits
+  `additionalContext`. Injected once per session (vs pi's per-turn) to stay lean
+  against Claude's accumulating transcript.
 
 `footer-status` and `usage-bridge` are pi-TUI-specific and intentionally not
 ported. Their useful parts are instead rebuilt on Claude Code's **native**

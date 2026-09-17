@@ -3,7 +3,7 @@
 #
 # Single source of truth = this repo. Per tool:
 #   pi      -> ~/.pi/agent      (AGENTS.md, settings.json, extensions, skills, experimental)
-#   claude  -> ~/.claude        (CLAUDE.md, per-skill links, SessionStart/Stop hooks)
+#   claude  -> ~/.claude        (CLAUDE.md, per-skill links, SessionStart hook)
 #   codex   -> ~/.codex         (AGENTS.md, per-skill links)
 #
 # Usage:
@@ -90,8 +90,7 @@ merge_claude_settings() {
     .hooks = (.hooks // {})
     | .hooks.SessionStart = ((.hooks.SessionStart // []) | strip) + [
         { matcher: "", hooks: [
-            { type: "command", command: ($h + "/inject-experimental.sh") },
-            { type: "command", command: ($h + "/inject-standards.sh") }
+            { type: "command", command: ($h + "/inject-experimental.sh") }
         ] } ]
     | .hooks.PostToolUse = ((.hooks.PostToolUse // []) | strip)
     | .hooks.Stop = ((.hooks.Stop // []) | strip)
