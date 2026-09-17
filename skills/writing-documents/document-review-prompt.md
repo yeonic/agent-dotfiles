@@ -40,6 +40,16 @@ hallucination is not.
   symbols or item numbering coined during the session (①, "항목 3"),
   section numbers that exist only in an earlier message, "앞서 논의한 대로".
   The fix is to re-state the referent in the document's own text.
+- **Hard-wrapped paragraphs** — prose broken across several source lines. Flag
+  it whenever the destination renders single newlines as line breaks (GitHub
+  issues, PRs, comments, chat), where it produces a ragged left-hugging column
+  with no visible paragraph boundaries. The fix is one paragraph per line.
+- **No visual structure** — a section running past roughly a screen with no
+  heading, list, table, or code block to break it up.
+- **Mixed heading languages** — English and Korean headings in the same outline.
+- **Broken reference** — a pointer to a section, heading, or numbered item that
+  does not exist in the document (often left behind when sections are renamed or
+  reorganized). Check every "…절 참조" and cross-reference resolves.
 
 For each finding: quote the exact text, name the lens and category, and state the
 fix. Be terse — a list, not prose. End with one line: **SAFE TO PUBLISH** or
