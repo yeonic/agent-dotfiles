@@ -105,10 +105,14 @@ implementation rather than after mistakes.
   Translation-ese (번역투) comes from building the English sentence first
   and converting it. Write each sentence as you would say it aloud to a
   Korean colleague. Telltale patterns to avoid: `~에 대해`, `~을 통해`,
-  `~에 의해`, `~하는 것을 확인했습니다`, `~되어집니다`, and noun-stack
-  chains that mirror English word order.
+  `~에 의해`, `~하는 것을 확인했습니다`, `~되어집니다`, noun-stack
+  chains that mirror English word order, an inanimate subject negated
+  with "어떤 ~도 ~못한다" (English "No X does Y"), and English idioms or
+  metaphors carried over word for word (e.g. "convict" → "유죄").
   - ✗ "이 변경을 통해 성능에 대한 개선이 이루어집니다" → ✓ "이 변경으로 성능이 좋아집니다"
   - ✗ "해당 함수에 의해 호출되는 것이 확인되었습니다" → ✓ "확인해 보니 그 함수가 호출하고 있었습니다"
+  - ✗ "어떤 문턱도 둘을 가르지 못한다" → ✓ "문턱값을 어디에 두든 둘을 구분할 수 없다"
+  - ✗ "기준만으로는 유죄를 못 만든다" → ✓ "이 기준 하나만으로는 빈 껍데기라고 판정하지 않는다"
 - **No stray foreign characters — strictly.** Never let Japanese kana, Chinese
   characters (漢字/汉字), or any other script leak into a word or sentence. Korean
   output is Hangul plus only the necessary Latin technical terms; a single word
