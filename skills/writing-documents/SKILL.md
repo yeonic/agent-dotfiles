@@ -28,10 +28,11 @@ Ask only when no shape is named and context leaves it genuinely ambiguous.
 | PRD | product/feature requirements: problem, goals, scope | `templates/prd.md` |
 | Design spec | technical design before building: alternatives, trade-offs | `templates/design-spec.md` |
 | ADR | one architecture decision, recorded immutably | `templates/adr.md` |
+| Decision material | data or investigation that sets up one or more decisions for others to make: options, trade-offs, a recommendation, and the evidence behind them | `templates/decision-material.md` |
 | Proposal / decision comment | a decision or proposal posted to a thread, when **no formal shape above is named** | `templates/proposal-comment.md` |
 
-For anything not in the table, write plain prose using the tone rules below —
-don't force-fit a template.
+For anything not in the table, write it with the tone and readability rules
+below — don't force-fit a template.
 
 ## 2. Draft from the template
 
@@ -59,6 +60,18 @@ A recipe for the finished shape, not a list of don'ts.
   any point that was clarified, questioned, or argued during the conversation
   with the requester. Those earned their attention; carry that explanation into
   the document instead of compressing it back out.
+- **Meaning first, symbol in parentheses.** When a set, group, or option gets a
+  short label (A, B, C, Option 1), write what it is first and put the label in
+  parentheses: "orders from returning customers (A)", not "A". Never let a bare
+  symbol stand in for the thing in running text, headings, or diagram labels.
+- **Cut what doesn't change the reader's decision or understanding.** For each
+  section ask: if this were gone, would the reader decide or understand
+  anything differently? If not, drop it. Prefer a number that informs the
+  judgment now over a description of what might be done later.
+- **State the counting unit with every count.** Say what one item is (one email
+  record vs. one parent group, archived items included or not) and how
+  duplicates were collapsed (e.g. by a source ID). The same number means different things under
+  different units, and readers will assume the wrong one.
 
 ## Readability — how it lands on the page
 
@@ -85,15 +98,20 @@ changed instead of reflowing a whole block.
 **Give the page structure.** A wall of prose reads slowly no matter how good the
 sentences are.
 
+- Bullets are the default unit, not paragraphs. One fact per bullet; detail
+  goes in a nested bullet. Use a prose paragraph only where splitting into
+  bullets would break the line of reasoning. Summaries are always bullets.
 - Blank line between every block. That is the only paragraph separator that
   survives both rendering modes.
-- A comparison with enumerable facts goes in a table, with the reasoning in the
-  prose around it — not stuffed into the cells.
+- A comparison with enumerable facts goes in a table, with the reasoning in
+  bullets around it — not stuffed into the cells.
 - A flow, command sequence, directory tree, or sample payload goes in a code
   block, never in prose.
 - A section that runs past roughly a screen without a heading, list, table, or
   code block needs one.
-- Headings say what the section concludes, not just its topic.
+- Headings are short descriptive names for the section ("Data sources",
+  "Option comparison"), not sentences summarizing its conclusion. The conclusion
+  goes in the section's first bullet.
 
 **Keep the heading language consistent.** Don't mix English and Korean headings
 in one document — either the template scaffold stays English throughout, or the
@@ -134,4 +152,6 @@ every draft.
 - Stating a conclusion with no why, or why with no conclusion.
 - Thin sections that don't earn their place; examples buried in prose instead of
   a code block.
+- Paragraphs where bullets would do; headings written as conclusion sentences.
+- Bare labels (A, B − C) the reader has to look up; counts with no unit.
 - Publishing a factual or external-facing document without the adversarial pass.
