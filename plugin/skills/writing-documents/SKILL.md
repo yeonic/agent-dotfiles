@@ -54,7 +54,7 @@ A recipe for the finished shape, not a list of don'ts.
   reference a cold reader would have to ask about. (Same principle as the "no
   session-local jargon" rule for code comments.)
 - **Self-explaining, but only for real terms.** Define genuine jargon,
-  acronyms, and API names (KQL, ADR) in a short clause at the point they first
+  acronyms, and API names (ORM, ADR) in a short clause at the point they first
   appear, so a reader who wasn't there still follows (same bar as the
   term-tagging rule in the Communication standards). Don't dress a plain phrase
   up as a term: if a phrase already reads plainly, it needs no "this means…"
@@ -140,15 +140,74 @@ that doesn't allow inline HTML will show the tag as literal text. Skip it for
 files whose destination doesn't render HTML, and never put it inside a code
 fence.
 
-## Slack share-outs
+## Sharing in Slack and other chat
 
-Use a short, descriptive title such as `[주제 공유] 내용` and write in Korean
-습니다체. Organize the message with short section headings and bullets. For an
-investigation, start with why it was done and what it was meant to answer, then
-give the criteria or findings (use a table when it helps compare them), explain
-where to look in any attachment, and end with the specific questions for
-discussion. Match the title to what was actually examined and keep the sections
-relevant to the message.
+A message written in the user's name should read like the user wrote it.
+Readability comes first.
+
+**Order**
+
+- The conclusion or the status comes first. Start with background only for a
+  design opinion or a request for discussion.
+- The first line is a `[제목]` or the addressee, plus one sentence saying what
+  this message is.
+- A gist of two or three sentences, then bullets. One point per bullet, nested
+  at most two levels (`•` then `◦`). Number the steps (`1.` `2.`) when the
+  message argues a case, with bullets under each.
+- A subheading is one plain line (상황, 원인, 조치, 선택지). No bold, no emoji,
+  no Markdown headings.
+- Sentences end in `~습니다`. Note-like bullets may end as short nouns
+  ("~없음", "~필요").
+- Include the numbers (counts, ratios, times). Quote identifiers and error
+  text exactly.
+- Links go at the end.
+- Name a person on the line that says what they need to do. People who only
+  need to know go under "cc.".
+- Usually no closing line. If one is needed, keep it to a few words
+  ("리뷰 부탁드립니다.").
+
+**Confirmed and inferred**
+
+- State what was confirmed plainly, with how ("DB에서 직접 조회했을 때").
+- Mark inference as inference ("~로 보입니다", "제가 알기론").
+- Say what is not known yet as it is ("원인은 분석 중입니다").
+- Correct an earlier wrong statement by quoting it ("업데이트 드립니다. …가
+  아니라 …").
+
+**Scope**
+
+- Say up front what the message covers ("동작 변경은 없고", "이번 범위에서
+  제외했습니다").
+- Split off side issues with "별건으로".
+- Put what was not found or not verified at the very end, on its own.
+
+**Skeletons by kind**
+
+- **PR review request:** addressee → one sentence on what it fixes and how →
+  links. The detail stays in the PR.
+- **Cause report:** conclusion in one line → cause in one line (date, count) →
+  how it happens → evidence → action and owner → options, each with its cost
+  after "다만" → side issues → name the person and ask for a direction.
+- **Decision request:** `[제목]` → addressee → the goal and why it cannot be
+  met → situation → two options → ask for an opinion.
+- **Progress or completion report:** status in one sentence → what was done
+  (counts) → exceptions and what is left → next action.
+- **Regular report:** `[날짜 제목]` → addressee → what is normal → anything
+  unusual (identifier and reason) → a question about the action needed. Raw
+  data and queries go in the thread.
+- **Answer to another team's question:** quote the question → the answer on
+  the first bullet → "다만" → what is still unknown → what to tell the
+  customer → a closing greeting.
+- **Check understanding, then plan:** one line of context → what I understood,
+  as bullets, with a request to confirm → the plan under that assumption.
+
+**Review comments** are questions with a reason, not orders: "이 분기는 값이
+비어 있을 때도 타는 것 같은데, 의도하신 동작일까요?"
+
+**Tone by audience** differs (team channel, lead, another team). If the user
+keeps a voice profile, read it before drafting. Draft only: never send in the
+user's name, never promise a deadline for them, and never state a fact you do
+not have.
 
 ## 3. Finalize — review before publishing
 

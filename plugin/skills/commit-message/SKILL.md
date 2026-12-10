@@ -44,11 +44,11 @@ If the change spans types, pick the dominant one. Don't invent new types.
 ## Examples
 
 ```
-FIX: map snake_case DB source to API enum in dedup ItemBase
-FEATURE: add ThirdBridge connector pagination
-REFACTOR: extract document_sort_key from _deduplicate_documents
-CHORE: bump pydantic to 2.10
-DOCS: clarify SourceType vs SourceTypeAPI usage
+FIX: return an empty list when the search has no matches
+FEATURE: add pagination to the export endpoint
+REFACTOR: extract sort_key from merge_results
+CHORE: bump the HTTP client to 2.10
+DOCS: clarify when to use sync vs async clients
 ```
 
 ## When asked to draft only (no commit yet)

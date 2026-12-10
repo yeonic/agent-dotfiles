@@ -51,7 +51,7 @@ Run the bundled extractor (resolve its path against this skill's directory):
 ```bash
 python3 <skill_dir>/signals.py            # today, all projects
 python3 <skill_dir>/signals.py --date YYYY-MM-DD
-python3 <skill_dir>/signals.py --grep rms-server     # one project
+python3 <skill_dir>/signals.py --grep my-project     # one project
 ```
 
 It prints a compact, capped report (quotes truncated) covering: interrupts (user hit Esc), corrections/redirects, repeated instructions, frustration markers, gated-git the agent ran on its own, tool-error loops, and long unattended stretches. **Work from this report — do not read whole session files into context.**
