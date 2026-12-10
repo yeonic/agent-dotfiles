@@ -1,0 +1,11 @@
+{
+  "name": "agent-dotfiles",
+  "owner": { "name": "yeonic" },
+  "plugins": [
+    {
+      "name": "dotfiles",
+      "source": "./plugin",
+      "description": "Personal agent harness: shared skills for Claude Code and Codex"
+    }
+  ]
+}

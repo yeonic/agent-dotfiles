@@ -43,7 +43,6 @@ If the change spans types, pick the dominant one. Don't invent new types.
 
 ## Examples
 
-Good:
 ```
 FIX: map snake_case DB source to API enum in dedup ItemBase
 FEATURE: add ThirdBridge connector pagination
@@ -52,18 +51,6 @@ CHORE: bump pydantic to 2.10
 DOCS: clarify SourceType vs SourceTypeAPI usage
 ```
 
-Bad:
-```
-fix: dedup error                          # type must be uppercase
-FIX(dedup): map source enum               # no scope
-FIX - map source enum                     # separator is ": "
-FIX: map snake_case DB source to API enum in dedup ItemBase
-
-The deduplication path was passing the raw DB value...    # no body paragraph
-
-Co-authored-by: Claude <noreply@anthropic.com>            # forbidden
-```
-
 ## When asked to draft only (no commit yet)
 
-Print the single-line message in a code block and stop. Do not run `git commit` — that needs separate explicit permission per the Git Operations policy.
+Print the single-line message in a code block and stop. Do not run `git commit` — that needs the user's go-ahead each time.

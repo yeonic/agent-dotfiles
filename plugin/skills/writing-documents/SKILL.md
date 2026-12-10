@@ -1,6 +1,6 @@
 ---
 name: writing-documents
-description: Use when asked to write or draft a document others will read — a PRD, design spec, RFC, issue or PR comment, ADR, review note, or similar prose artifact.
+description: Use when asked to write or draft a document others will read — a PRD, design spec, RFC, issue or PR comment, ADR, review note, report, Slack share-out, or similar prose artifact.
 ---
 
 # Writing Documents
@@ -44,6 +44,15 @@ the working language — Korean by default, per the Language standards.
 
 A recipe for the finished shape, not a list of don'ts.
 
+- **Stands alone.** Anything a third party will read — a report, PR body,
+  issue, document, review comment — must be readable with zero session context.
+  Every reference must resolve *within* the artifact itself: no option numbers
+  or labels from the conversation ("Option B에서 말한"), no symbols or item
+  numbering coined during the session (①, "항목 3"), no chapter/section numbers
+  that exist only in an earlier message, no "앞서 논의한 대로". Re-state the
+  referent in the artifact's own text. Before delivering, scan once for any
+  reference a cold reader would have to ask about. (Same principle as the "no
+  session-local jargon" rule for code comments.)
 - **Self-explaining, but only for real terms.** Define genuine jargon,
   acronyms, and API names (KQL, ADR) in a short clause at the point they first
   appear, so a reader who wasn't there still follows (same bar as the
@@ -130,6 +139,16 @@ This is a GitHub-only measure — `<br/>` is HTML, not Markdown, so a renderer
 that doesn't allow inline HTML will show the tag as literal text. Skip it for
 files whose destination doesn't render HTML, and never put it inside a code
 fence.
+
+## Slack share-outs
+
+Use a short, descriptive title such as `[주제 공유] 내용` and write in Korean
+습니다체. Organize the message with short section headings and bullets. For an
+investigation, start with why it was done and what it was meant to answer, then
+give the criteria or findings (use a table when it helps compare them), explain
+where to look in any attachment, and end with the specific questions for
+discussion. Match the title to what was actually examined and keep the sections
+relevant to the message.
 
 ## 3. Finalize — review before publishing
 

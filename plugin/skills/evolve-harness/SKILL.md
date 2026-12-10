@@ -1,6 +1,6 @@
 ---
 name: evolve-harness
-description: Review a day's pi sessions to find where the agent didn't follow instructions, lost direction, or had to be corrected — then propose concrete, harness-level changes (rules, standards, guardrails, hooks, skills) that would prevent the same friction. Use when the user says "evolve the harness", "오늘 세션 회고", "review today's sessions", "하네스 진화", "agent 개선점 잡아줘", or asks what to tune in the agent setup based on recent usage.
+description: Review a day's agent sessions to find where the agent didn't follow instructions, lost direction, or had to be corrected — then propose concrete, harness-level changes (rules, hooks, skills) that would prevent the same friction. Use when the user says "evolve the harness", "오늘 세션 회고", "review today's sessions", "하네스 진화", "agent 개선점 잡아줘", or asks what to tune in the agent setup based on recent usage.
 ---
 
 # evolve-harness
@@ -13,36 +13,34 @@ Four phases. **Do not skip ahead, and do not write any file until Phase 4 is app
 
 ## Phase 0: Know the knobs (read first, every run)
 
-Before judging anything, load what already exists so you propose **gaps, not duplicates**. First resolve the dotfiles repo root portably from this skill's symlink (the repo lives at a different absolute path on each machine; never hardcode `~/dev/...`):
+Before judging anything, load what already exists so you propose **gaps, not duplicates**. First resolve the dotfiles repo root from the plugin marketplace registration (the repo lives at a different absolute path on each machine, and Codex runs this skill from a cached copy; never hardcode `~/dev/...`):
 
 ```bash
-DOT="$(cd "$(dirname "$(readlink ~/.claude/skills/evolve-harness)")/.." && pwd)"
+# Claude Code
+DOT="$(jq -r '."agent-dotfiles".source.path' ~/.claude/plugins/known_marketplaces.json)"
+# Codex
+DOT="$(codex plugin marketplace list | awk '$1=="agent-dotfiles"{print $2}')"
 ```
 
 Then read:
 
-- `$DOT/docs/integrated/*.md` — always-on rules compiled into `AGENTS.md` (cross-tool).
-- `$DOT/docs/experimental/*.md` — live-test rules (pi-only, injected each turn).
-- `$DOT/docs/standards/*.md` — coding (write-time) + testing (review-time), injected by `standards-verifier`.
-- `$DOT/extensions/guardrails.json` — deterministic command/path gates.
-- `$DOT/extensions/*/` — custom hooks (block/inject/transform).
-- `$DOT/skills/*/` — reusable workflows.
-- **The ledger** — run `python3 ~/.claude/skills/harness-ledger/ledger.py list`. This tells you what was already tried, what is under evaluation, and what was already reverted, so you don't re-propose a settled or failed idea.
+- `$DOT/docs/integrated/*.md` — always-on rules compiled into `CLAUDE.md` / `AGENTS.md`.
+- `$DOT/plugin/output-styles/korean.md` — language and conversation rules.
+- `$DOT/plugin/hooks/` — deterministic gates and checks, if present.
+- `$DOT/plugin/skills/*/` — reusable workflows.
 
-If a friction is already covered by an existing rule/gate, that is itself a finding: the rule exists but **did not fire** → the problem is enforcement or salience, not absence. If it matches a `reverted` ledger entry, say so instead of re-proposing it.
+If a friction is already covered by an existing rule/gate, that is itself a finding: the rule exists but **did not fire** → the problem is enforcement or salience, not absence.
 
 ### The knob map (proposals must land on one of these)
 
 | Knob | Use when | How to apply |
 |------|----------|--------------|
-| `docs/experimental/<slug>.md` | **Default landing zone.** A new behavioral rule worth testing before committing. | Create one file, one rule. Live next session, no rebuild. Reversible by `rm`. |
-| `docs/integrated/*.md` + `./build.sh` | A rule already proven in experimental, or obviously correct and cross-tool. | Edit source, rebuild `AGENTS.md`. |
-| `docs/standards/*.md` | The friction is about code/test quality at write or review time. | Edit the standard the verifier already injects. |
-| `extensions/guardrails.json` | A text rule the model can (and did) ignore; needs a hard ask/deny. | Add a `permissionGate` pattern. |
-| `extensions/<name>/` (new or existing) | Enforcement/automation a rule can't express (inject context on a trigger, block a tool, transform input). | Write/extend a TS extension. |
-| `skills/<name>/` or a prompt template | A recurring multi-step task done ad hoc each time. | Capture the workflow as a skill. |
+| `plugin/skills/<name>/` | A procedure or standard needed only for one kind of task, or a recurring multi-step task done ad hoc each time. | Add or edit the skill. Its body loads only when used. |
+| `plugin/hooks/hooks.json` | A rule with no exceptions that the model can (and did) ignore; needs a hard ask/deny or an automatic check. | Add a hook entry and its script. |
+| `plugin/output-styles/korean.md` + `./build.sh` | The friction is about voice, language, or response format. | Edit the style, rebuild (Codex gets it through `AGENTS.md`). |
+| `docs/integrated/*.md` + `./build.sh` | A rule that applies to every session and cannot live in a skill, hook, or the output style. | Edit source, rebuild. Keep these files short. |
 
-Bias toward the **least invasive, most reversible** knob. New behavioral rules start in `docs/experimental/` unless the user says otherwise.
+Bias toward the **least invasive, most reversible** knob. Prefer a skill or a hook over another always-loaded rule.
 
 ---
 
@@ -94,17 +92,17 @@ Produce a ranked list. For each evolution point:
 > **Proposed evolution:** <exact knob> — <what to add/change>
 > **Draft:**
 > ```
-> <the actual rule text / guardrails pattern / extension sketch / skill outline>
+> <the actual rule text / hook entry / skill outline>
 > ```
 > **Why this knob:** <why this is the right, least-invasive lever; note if it upgrades an existing-but-unfired rule>
 
 Then stop and ask:
 
-> "Which of these should I apply? (default: write the approved ones to `docs/experimental/` for live testing, nothing committed)"
+> "Which of these should I apply? (nothing is committed)"
 
 Constraints:
 - Prefer **one rule per proposal**, phrased as a crisp, testable instruction with a short rationale and — where it disambiguates — one example.
-- For `unenforced` causes, prefer a **guardrails pattern or hook** over yet another text rule.
+- For `unenforced` causes, prefer a **hook** over yet another text rule.
 - Don't propose more than the evidence supports. 2 strong proposals beat 8 speculative ones.
 
 ---
@@ -113,24 +111,15 @@ Constraints:
 
 For each approved proposal:
 
-- **Experimental rule:** write `$DOT/docs/experimental/<slug>.md` (one rule, with rationale; `$DOT` resolved as in Phase 0). It is live next session via `experimental-injector` — no rebuild.
-- **Integrated rule:** edit the `$DOT/docs/integrated/` source, then run `$DOT/build.sh`.
-- **Standard:** edit the relevant `docs/standards/*.md`.
-- **Guardrails:** add the pattern to `extensions/guardrails.json` (validate JSON; mirror existing pattern style).
-- **Extension/skill:** create the file(s); keep changes small and self-contained.
+- **Skill:** create or edit `$DOT/plugin/skills/<name>/SKILL.md` (`$DOT` resolved as in Phase 0); keep changes small and self-contained.
+- **Hook:** add the entry to `$DOT/plugin/hooks/hooks.json` and its script beside it (validate the JSON).
+- **Always-loaded or language rule:** edit the `$DOT/docs/integrated/` source or `$DOT/plugin/output-styles/korean.md`, then run `$DOT/build.sh`.
 
-Then **record each applied change in the ledger** (so tracking is automatic, not manual):
-
-```bash
-python3 ~/.claude/skills/harness-ledger/ledger.py new \
-  --title "<short>" --status <experimental|permanent> --knob <knob> \
-  --target <real file path> --evidence "<session evidence>" --tags "a,b"
-```
+Claude Code picks up plugin edits at the next session. Codex uses a copy, so run `$DOT/install-agents.sh codex` to refresh it.
 
 Finally:
-- Summarize what was written and where (paths + ledger ids).
-- Experimental rules now carry a `review_by`; their graduation or revert is handled later by the **harness-ledger** skill — the agent proposes the verdict from re-measured evidence and the user only confirms. **Never ask the user to move or delete files themselves.**
-- **Do not `git commit` or `git push`.** Mutating git needs separate explicit permission (the guardrails gate will also ask).
+- Summarize what was written and where (paths).
+- **Do not `git commit` or `git push`.** Mutating git needs separate explicit permission.
 
 ---
 
